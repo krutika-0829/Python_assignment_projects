@@ -75,7 +75,7 @@ def get_user_input():
 
 def main():
     print("Fetching books from the API...")
-    query, limit = get_user_input()
+    query, limit = get_user_input()    #  Note: There is no mechansm to handle unclear query . The API returns any books that match the word.
     books = fetch_books(query=query, limit=limit, timeout = 10)
 
     if not books:
