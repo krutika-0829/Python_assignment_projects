@@ -63,11 +63,20 @@ def display_data(conn):
     print(f"\nTotal books in database: {len(items)}")
     
 
+def get_user_input():
+    query = input("Enter search word (default: fiction): ").strip() or "fiction"
+    try:
+        limit = int(input("How many books? (default: 10): ") or 10)
+    except ValueError:
+        print("Not a number. Using 10.")
+        limit = 10
+    return query, max(1, min(limit, 100))
 
 
 def main():
     print("Fetching books from the API...")
-    books = fetch_books(query="fiction", limit=10 , timeout = 10)
+    query, limit = get_user_input()
+    books = fetch_books(query=query, limit=limit, timeout = 10)
 
     if not books:
         print("No data fetched. Showing whatever is already in the database.")
@@ -87,8 +96,7 @@ def main():
         conn.close()
 
 
-# I have not added but, we can imporve this by taking input from user, 
-# about the book they want to fetch and how many.
+
    
 if __name__ == "__main__":
     main()
